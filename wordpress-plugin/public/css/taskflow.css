@@ -1,0 +1,54 @@
+.taskflow {
+    max-width: 42rem;
+    font-size: 1rem;
+}
+
+.taskflow label {
+    display: block;
+    margin-bottom: 0.75rem;
+}
+
+.taskflow input[type="text"],
+.taskflow textarea {
+    display: block;
+    width: 100%;
+    max-width: 32rem;
+    box-sizing: border-box;
+}
+
+.taskflow textarea {
+    min-height: 5rem;
+}
+
+.taskflow button {
+    cursor: pointer;
+}
+
+.taskflow-list {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+}
+
+.taskflow-item {
+    padding: 1rem 0;
+    border-top: 1px solid #ddd;
+}
+
+.taskflow-item p {
+    margin: 0.25rem 0;
+}
+
+.taskflow-item small {
+    color: #666;
+}
+
+.taskflow-form {
+    display: inline-block;
+    margin-top: 0.5rem;
+    margin-right: 0.5rem;
+}
+
+.taskflow-error {
+    color: #b00020;
+}

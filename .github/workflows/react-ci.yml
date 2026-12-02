@@ -1,0 +1,40 @@
+name: React CI
+
+on:
+  push:
+    paths:
+      - "react-frontend/**"
+      - ".github/workflows/react-ci.yml"
+  pull_request:
+    paths:
+      - "react-frontend/**"
+      - ".github/workflows/react-ci.yml"
+
+defaults:
+  run:
+    working-directory: react-frontend
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: react-frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm test -- --run
+
+      - name: Production build
+        run: npm run build

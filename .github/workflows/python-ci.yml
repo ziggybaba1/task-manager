@@ -1,0 +1,40 @@
+name: Python CI
+
+on:
+  push:
+    paths:
+      - "python-fastapi/**"
+      - ".github/workflows/python-ci.yml"
+  pull_request:
+    paths:
+      - "python-fastapi/**"
+      - ".github/workflows/python-ci.yml"
+
+defaults:
+  run:
+    working-directory: python-fastapi
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: python-fastapi/pyproject.toml
+
+      - name: Install dependencies
+        run: pip install -e ".[dev]"
+
+      - name: Lint (Ruff)
+        run: ruff check .
+
+      - name: Format check (Ruff)
+        run: ruff format --check .
+
+      - name: Tests + coverage
+        run: pytest --cov=app --cov-report=term-missing
